@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #DC2626;
+  --color-primary-hover: #B91C1C;
+  --color-dark: #0A0A0A;
+  --color-darker: #050505;
+  --color-dark-gray: #121212;
+  --color-border: #18181B;
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Oswald", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-dark text-gray-200 font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white uppercase;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+  }
+  
+  .box-glow {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.15);
+  }
+  
+  .box-glow-hover:hover {
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.3);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
