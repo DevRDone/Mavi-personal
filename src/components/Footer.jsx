@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export const Footer = () => {
   return (
@@ -30,12 +31,12 @@ export const Footer = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            href="https://wa.me/5511999999999?text=Olá! Vi o site e quero agendar minha consulta online."
+            href="https://wa.me/5585921660448?text=Olá!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20Mavi."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 bg-primary hover:bg-primary-hover text-white px-10 py-5 rounded-sm font-bold text-xl transition-all box-glow hover:box-glow-hover uppercase tracking-wider group"
           >
-            <MessageCircle className="w-6 h-6" />
+            <WhatsAppIcon className="w-6 h-6 fill-current" />
             <span>Falar com a Mavi</span>
             <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
           </motion.a>
@@ -53,6 +54,9 @@ export const Footer = () => {
           </div>
           
           <div className="flex gap-4">
+            <a href="https://wa.me/5585921660448" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary hover:bg-primary/20 transition-all">
+              <WhatsAppIcon className="w-5 h-5 fill-current" />
+            </a>
             <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary hover:bg-primary/20 transition-all">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
@@ -71,7 +75,6 @@ export const Footer = () => {
         
         <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} Mavi Personal Trainer. Todos os direitos reservados.</p>
-          <p>Design & Code por <a href="#" className="text-gray-400 hover:text-white transition-colors">Você</a></p>
         </div>
       </div>
     </footer>
@@ -81,13 +84,14 @@ export const Footer = () => {
 export const FloatingWhatsApp = () => {
   return (
     <a
-      href="https://wa.me/5511999999999?text=Olá! Vi o site e quero agendar minha consulta online."
+      href="https://wa.me/5585921660448?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações."
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 bg-green-500 text-white rounded-full shadow-2xl hover:scale-110 transition-transform duration-300"
+      title="Falar no WhatsApp"
     >
       <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
-      <MessageCircle className="w-8 h-8 relative z-10" />
+      <WhatsAppIcon className="w-8 h-8 relative z-10 fill-current" />
     </a>
   );
 };

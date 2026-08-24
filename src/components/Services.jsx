@@ -1,27 +1,36 @@
 import { motion } from 'framer-motion';
-import { Smartphone, Dumbbell, ActivitySquare } from 'lucide-react';
+import { Smartphone, Dumbbell } from 'lucide-react';
 
 const Services = () => {
   const services = [
     {
       icon: <Smartphone className="w-10 h-10 text-white" />,
       title: "Consultoria Online",
-      desc: "Treino prescrito via aplicativo, periodização mensal e suporte para dúvidas e análise de execução via WhatsApp.",
-      features: ["Acesso via App", "Análise de Execução", "Evolução Mensal", "Suporte VIP"],
+      desc: "Treino prescrito via aplicativo, periodização mensal e suporte contínuo para dúvidas e análise de execução via WhatsApp.",
+      features: [
+        "Acesso via App",
+        "Análise de Execução",
+        "Evolução Mensal"
+      ],
+      pricing: [
+        { label: "Individual", price: "R$ 80" },
+        { label: "Em Dupla", price: "R$ 70", sub: "cada" }
+      ],
       popular: true
     },
     {
       icon: <Dumbbell className="w-10 h-10 text-white" />,
       title: "Personal Presencial",
-      desc: "Acompanhamento 1 a 1 para correção técnica em tempo real. Foco em intensidade máxima e biomecânica.",
-      features: ["Treino Presencial", "Correção Técnica", "Intensidade Máxima", "Ajuste Postural"],
-      popular: false
-    },
-    {
-      icon: <ActivitySquare className="w-10 h-10 text-white" />,
-      title: "Mentoria Postural",
-      desc: "Análise detalhada de desvios posturais e encurtamentos. Protocolo específico de mobilidade e fortalecimento.",
-      features: ["Análise Postural", "Protocolo Mobilidade", "Prevenção de Lesão", "Foco Terapêutico"],
+      desc: "Acompanhamento 1 a 1 para correção técnica em tempo real, garantindo máxima eficiência e foco em biomecânica.",
+      features: [
+        "Treino Presencial",
+        "Correção Técnica",
+        "Intensidade Máxima",
+        "Ajuste Postural"
+      ],
+      pricing: [
+        { label: "Hora / Aula", price: "R$ 40" }
+      ],
       popular: false
     }
   ];
@@ -37,7 +46,7 @@ const Services = () => {
             viewport={{ once: true }}
             className="text-primary text-sm font-bold tracking-widest mb-2 uppercase"
           >
-            Metodologia
+            Metodologia & Investimento
           </motion.h2>
           <motion.h3 
             initial={{ opacity: 0, y: 20 }}
@@ -55,11 +64,11 @@ const Services = () => {
             transition={{ delay: 0.2 }}
             className="text-gray-400 text-lg"
           >
-            Escolha o formato ideal para a sua rotina e comece a transformar seu corpo hoje.
+            Escolha o formato ideal para os seus objetivos e comece sua transformação hoje mesmo.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {services.map((service, index) => (
             <motion.div
               key={index}
@@ -86,19 +95,39 @@ const Services = () => {
                 </div>
                 
                 <h4 className="text-2xl font-bold text-white mb-4 uppercase font-display tracking-wide">{service.title}</h4>
-                <p className="text-gray-400 mb-8 flex-grow">{service.desc}</p>
-                
-                <ul className="space-y-3 mb-8">
-                  {service.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
-                      <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-gray-400 mb-8 min-h-[48px]">{service.desc}</p>
+
+                {/* Features & Pricing Box side by side */}
+                <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-8 flex-grow">
+                  {/* Feature list */}
+                  <ul className="space-y-3 flex-grow">
+                    {service.features.map((feature, i) => (
+                      <li key={i} className="flex items-center gap-2.5 text-sm text-gray-300">
+                        <div className="w-1.5 h-1.5 bg-primary rounded-full shrink-0"></div>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Red Box with Price details */}
+                  <div className="w-full sm:w-auto bg-darker/90 border-2 border-primary/80 p-3.5 rounded-sm flex flex-col justify-center shrink-0 min-w-[140px] shadow-[0_0_15px_rgba(220,38,38,0.25)] relative overflow-hidden">
+                    <div className="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+                    {service.pricing.map((item, pIdx) => (
+                      <div key={pIdx} className={pIdx > 0 ? "border-t border-primary/30 pt-2 mt-2" : ""}>
+                        <span className="text-gray-400 block text-[10px] uppercase font-bold tracking-wider">{item.label}</span>
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-primary font-bold text-lg font-display">{item.price}</span>
+                          {item.sub && <span className="text-gray-400 text-[10px] font-medium">{item.sub}</span>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
                 
                 <a 
-                  href="#contato"
+                  href={`https://wa.me/5585921660448?text=Olá!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20${encodeURIComponent(service.title)}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`block text-center w-full py-4 uppercase font-bold tracking-wider text-sm transition-all ${
                     service.popular 
                       ? 'bg-primary text-white hover:bg-primary-hover box-glow hover:box-glow-hover' 

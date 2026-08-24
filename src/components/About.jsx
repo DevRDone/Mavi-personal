@@ -11,7 +11,7 @@ const About = () => {
     {
       icon: <Activity className="w-8 h-8 text-primary" />,
       title: "Ajuste de Hábitos",
-      desc: "O resultado vem da constância. Te ajudo a criar uma rotina sustentável sem terrorismo."
+      desc: "O resultado vem da constância. Te ajudo a construir uma rotina sustentável e equilibrada, sem extremismos ou restrições severas."
     },
     {
       icon: <MessageSquare className="w-8 h-8 text-primary" />,

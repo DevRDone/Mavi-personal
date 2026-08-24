@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -18,27 +18,16 @@ const Hero = () => {
 
       <div className="container mx-auto px-4 md:px-6 relative z-20">
         <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex items-center gap-2 mb-6"
-          >
-            <span className="bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-              <Star className="w-3 h-3 fill-primary" />
-              Consultoria de Alta Performance
-            </span>
-          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.1] mb-6 text-white uppercase tracking-tight"
           >
-            NÃO TREINE PARA CANSAR. <br />
+            NÃO FIQUE PERDIDO(A) NOS TREINOS. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-rose-400 text-glow">
-              TREINE PARA MUDAR.
+              TREINE COM A ORIENTAÇÃO CERTA.
             </span>
           </motion.h1>
 
@@ -46,10 +35,10 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl leading-relaxed"
+            className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed"
           >
-            Construa um físico estético, funcional e forte com um método livre de invenções. 
-            Consultoria online e acompanhamento presencial para quem busca resultados definitivos.
+            Treinar vai muito além da estética: é sobre conquistar saúde, disposição e mais qualidade de vida. 
+            Transforme seu corpo com o método certo e <strong className="text-white font-semibold">viva com máxima qualidade</strong>.
           </motion.p>
 
           <motion.div
@@ -59,7 +48,9 @@ const Hero = () => {
             className="flex flex-col sm:flex-row gap-4"
           >
             <a
-              href="#contato"
+              href="https://wa.me/5585921660448?text=Olá!%20Vim%20pelo%20site%20e%20quero%20iniciar%20minha%20consultoria."
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-center gap-3 bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-sm font-bold text-lg transition-all box-glow hover:box-glow-hover uppercase tracking-wider group"
             >
               <span>Iniciar Consulta Online</span>

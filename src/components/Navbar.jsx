@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,10 +55,12 @@ const Navbar = () => {
         {/* CTA Desktop */}
         <div className="hidden lg:flex">
           <a
-            href="#contato"
+            href="https://wa.me/5585921660448?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20informações."
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-sm font-semibold transition-all box-glow hover:box-glow-hover uppercase text-sm tracking-wider"
           >
-            <MessageCircle className="w-5 h-5" />
+            <WhatsAppIcon className="w-5 h-5 fill-current" />
             <span>Falar no WhatsApp</span>
           </a>
         </div>
@@ -90,11 +93,13 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href="#contato"
+            href="https://wa.me/5585921660448?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20informações."
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center justify-center gap-2 bg-primary text-white px-6 py-4 rounded-sm font-bold uppercase tracking-wider box-glow"
           >
-            <MessageCircle className="w-5 h-5" />
+            <WhatsAppIcon className="w-5 h-5 fill-current" />
             <span>Chamar no WhatsApp</span>
           </a>
         </motion.div>
